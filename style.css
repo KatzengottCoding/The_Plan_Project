@@ -64,6 +64,26 @@ body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
 
+.logo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.logo {
+    max-width: 200px;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(2px 2px 5px rgba(0, 0, 0, 0.1));
+}
+
+.logo-hover {
+    transform: scale(1.1);
+    filter: drop-shadow(4px 4px 10px rgba(0, 0, 0, 0.2));
+}
+
 .form-wrapper h2{
     margin-bottom: 1rem;
     font-size: 1.5rem;
@@ -142,7 +162,7 @@ body {
 }
 
 .login-btn:hover {
-    background: hsla(28, 92%, 53%, 0.952);
+    background: hwb(214 4% 20% / 0.952);
     transform: scale(1.02);
 }
 
@@ -154,10 +174,30 @@ body {
 }
 
 .google-signin {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
     border: 2px solid var(--primary-lighter);
+    border-radius: 5px;
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.3 ease, transform 0.3s ease;
     color: var(--primary);
+}
+
+.google-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
 }
 
 .google-signin:hover {
     background-color: var(--primary-lighter);
+    transform: scale(1.05);
+}
+
+.google-signin:hover .google-logo {
+    transform: rotate(360deg);
 }
