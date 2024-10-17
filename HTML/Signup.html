@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang = "en">
+
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" conent = "width-device-width, initial-scale= 1.0" />
+    <title>Signup - Create an Account</title>
+    <link rel = "stylesheet2" href="style2.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+<section class = "container">
+    <div class = "form-selection">
+        <div class = "form-wrapper">
+            <h1>Welcome!</h1>
+            <p>Enter your credientials to create your account.</p>
+
+            <div class = "input-container">
+                <div class = "form-group">
+                    <p>Please enter your email</p>
+                    <lable for = "email">Email</lable>
+                    <input type = "email" id = "email" autocomplete="email" placeholder="Enter your email" required>
+                </div>
+                <div class = "form-group">
+                    <p>Please type your password</p>
+                    <label for = "password">Password</label>
+                    <input type = "password" id = "password" autocomplete="current-password" placeholder="Enter your password" required>
+                </div>    
+            
+                <div class = "form-group">
+                    <p>Please retype your password</p>
+                    <label for = "password">Password</label>
+                    <input type = "password" id = "password" autocomplete="current-password" placeholder="Enter your password" required>
+                </div>
+            </div>    
+        </div>
+
+            <button class = "sign-btn" aria-label="Signup">Signup</button>
+
+            <div class = "or-divider">or</div>
+
+            <button class = "google-signup" aria-label="Sign up with Google">
+                <img src = "./Google logo.png" alt = "Google logo" class="google-logo">
+                <span>Signup with Google</span>
+            </button>
+        </div>
+    </div>
+</section>
+</body>
+</html>
