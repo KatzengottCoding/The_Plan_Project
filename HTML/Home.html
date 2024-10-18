@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="Home.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drawing board</title>
+
+</head>
+<body>
+  <div class="main">
+    <div class="test">
+      <img src="logo.jpg" class="logo">
+        <h1>The Plan</h1>
+      <img src="guy.jpg" class="user-pic" onclick="toggleMenu()">
+
+      <div class="main-menu" id="hidden">
+        <div class="sub-menu">
+          <div class="user-info">
+              <img src="guy.jpg">
+              <h3> User name</h3>
+          </div>
+          <hr>
+
+          <a href="#" class="sub-menu-link">
+            <img src="guy.jpg">
+            <p>Edit Profile</p>
+            <span>></span>
+          </a>
+          <a href="#" class="sub-menu-link">
+            <img src="download.png">
+            <p>Settings</p>
+            <span>></span>
+          </a>
+          <a href="#" class="sub-menu-link">
+            <img src="import.png">
+            <p>Import/Export calendar</p>
+            <span>></span>
+          </a>
+          <a href="#" class="sub-menu-link">
+            <img src="logout.jpg">
+            <p>Logout</p>
+            <span>></span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="small-divver">
+    <div class="oneb"><button class="test-button">Calendar</button></div></a>
+    <div class="twob"><button class="test-button">To do list</button></div>
+    <div class="threeb"><button class="test-button">Filters</button></div>
+  </div>
+  <script>
+    let subMenu = document.getElementById("hidden");
+
+    function toggleMenu(){
+      subMenu.classList.toggle("open-menu");
+    }
+  </script>
+</body>
+</html>
