@@ -90,7 +90,7 @@ body {
 
 /* Spacing for <p>*/
 .form-wrapper p{
-    margin-top: 0.5rem;
+    margin-top: 2rem;
     margin-bottom: 2rem;
     font-size: 1rem;
     color: var(--text-light);

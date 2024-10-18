@@ -11,9 +11,13 @@
 
 <body>
 <section class = "container">
+    <div class = "content-container">
+        <h1 class = "section-heading"> Please enter your credientials below</h1>
+    </div>
+
     <div class = "form-selection">
         <div class = "form-wrapper">
-            <h1>Welcome!</h1>
+            <h2>Welcome!</h2>
             <p>Enter your credientials to create your account.</p>
 
             <div class = "input-container">
@@ -27,14 +31,13 @@
                     <label for = "password">Password</label>
                     <input type = "password" id = "password" autocomplete="current-password" placeholder="Enter your password" required>
                 </div>    
-            
                 <div class = "form-group">
                     <p>Please retype your password:</p>
                     <label for = "password">Password</label>
                     <input type = "password" id = "password" autocomplete="current-password" placeholder="Enter your password" required>
                 </div>
             </div>    
-        </div>
+        
 
             <button class = "signup-btn" aria-label="Signup">Signup</button>
 
@@ -44,6 +47,10 @@
                 <img src = "./Google logo.png" alt = "Google logo" class="google-logo">
                 <span>Signup with Google</span>
             </button>
+
+            <div class="switch-page">
+                <p>Already have an account? <a href="Login.html">Login here</a></p>
+            </div>
         </div>
     </div>
 </section>
