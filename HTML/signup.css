@@ -27,7 +27,6 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: calc(40vh - 200px); /* Full height minus logo space */
     padding: 5rem;
 }
 
@@ -64,11 +63,6 @@ body {
 
 /*Look of the Email and Password titles*/
 .form-group {
-    font-weight: 500;
-    margin-bottom: 2rem;
-}
-
-.form-group2 {
     font-weight: 500;
     margin-bottom: 2rem;
 }
