@@ -9,6 +9,7 @@
 </head>
 
 <body>
+  <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
   <div class="main">
     <div class="navbar">
       <img src ="./The Plan Logo.png" alt ="The Plan Logo" class="logo">
@@ -55,5 +56,6 @@
     <button class = "nav-button">To-Do</button>
     <button class = "nav-button">Filters</button>
   </div>
+  </form>
 </body>
 </html>
