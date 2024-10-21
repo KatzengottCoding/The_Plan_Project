@@ -1,147 +1,146 @@
-*{
+* {
   margin: 0;
   padding: 0;
-  font-family: 'Poppins', sans-serif;
   box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
-.main{
-      width: 100%;
-      min-height: 100vh;
-      background: rgb(235, 88, 52);
-      color: black;
 
-}
-.test{
-  background: black;
+.main {
   width: 100%;
-  padding: 10px 10%;
+  min-height: 100vh;
+  background: linear-gradient(to right, #FF6F61, #FF3D3D);
+  color: black;
+}
+
+.navbar {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  padding: 15px 10%;
+  background-color: #333;
   position: relative;
 }
-.logo{
+
+.logo {
   width: 120px;
 }
-.user-pic{
-    width: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    margin-left: 30;
 
+.user-menu-wrapper{
+  position: relative;
 }
 
-.main-menu{
+.user-pic {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.user-pic:hover {
+  transform: scale (1.1);
+}
+
+.main-menu {
   position: absolute;
-  top: 100%;
-  right: 10%;
-  width: 320px;
+  top: 110%;
+  right: 0;
+  width: 300px;
   max-height: 0px;
   overflow: hidden;
-  transition: max-height 0.5s;
+  background-color: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: max-height 0.5s ease, opacity 0.5s ease, transform 0.5 ease;
+  z-index: 100;
 }
-.main-menu.open-menu{
-  max-height: 400px;
+
+.user-menu-wrapper:hover .main-menu {
+  max-height:400px;
+  opacity: 1;
+  transform: translateY(0);
 }
-.sub-menu{
-  background: white;
+
+.sub-menu {
   padding: 20px;
-  margin: 10px;
+  margin: 10px 0;
 }
-.user-info{
+
+.user-info {
   display: flex;
   align-items: center;
 }
-.user-info h3{
+
+.user-info h3 {
+  margin-left: 15px;
   font-weight: 500;
 }
-.user-info img{
+
+.user-info img {
   width: 60px;
   border-radius: 50%;
-  margin-right: 15px;
 }
-.sub-menu hr{
-   border: 0;
-   height: 1px;
-   width: 100%;
-   background: #ccc;
-   margin: 15px 0 10px;
-}
-.sub-menu-link{
+
+
+.sub-menu-link {
   display: flex;
   align-items: center;
+  margin: 15px 0;
   text-decoration: none;
-  color: #525252;
-  margin: 12px 0;
+  color: #333;
+  transition: background-color 0.3s;
 }
-.sub-menu-link p{
-  width: 100%;
-}
-.sub-menu-link img{
+
+.sub-menu-link img {
   width: 40px;
-  background: #e5e5e5;
+  margin-right: 15px;
   border-radius: 50%;
-  padding: 8px;
-  margin-right: 15px; 
+  background: #f0f0f0;
+  padding: 10px; 
 }
-.sub-menu-link span{
-  font-size: 22px;
-  transition: transform 0.5s;
+
+.sub-menu-link:hover {
+  background-color: #f9f9f9;
 }
-.sub-menu-link:hover span{
-  transform: translate(5px);
+
+.sub-menu-link span {
+  margin-left: auto;
+  font-size: 20px;
 }
-.sub-menu-link:hover p{
-  font-weight: 600;
-}
-.small-divver{
-    
-  background-color: black;
+
+.sidebar {
   position: fixed;
+  top: 100px;
   left: 0;
-  bottom: 0;
-  top: 104px;
   width: 100px;
-  
+  background-color: #333;
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
 }
-.oneb{
-  margin-left:0px;
-  margin-right:0px;
-  margin-bottom:250px;
-  margin-top:0px;
-}
-.twob{
-  margin-left: 0px;
-  margin-right: 0px;
-  margin-bottom: 250px;
-  
-}
-.threeb{
-  margin-left: 0px;
-  margin-right: 0px; 
-}
-h1{
+
+.nav-button {
+  background: none;
+  border: 2px solid #ff6f61;
+  color: #ff6f61;
+  border-radius: 25px;
+  padding: 10px;
+  margin: 15px 0;
+  width: 80%;
   text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.nav-button:hover {
+  background-color: #ff6f61;
+  color: white;
+}
+
+h1 {
   color:orange;
-}
-.test-button {
-  border: none;
-  background-color:black;
-  color:orange;
-  cursor:pointer;
-  padding-left: 10px;
-  padding-top: 10px;
-  padding-right: 10px;
-  padding-bottom: 10px;
-  transition: opacity 1s;
-  vertical-align: top;
-  margin-right: 10px;
-  border-radius: 50px;
-}
-      .test-button:hover{
-  background-color: blue;
-  
-}
-      .test-button:active{
-  background-color:white;
+  font-weight: 700;
+  text-align: center;
 }

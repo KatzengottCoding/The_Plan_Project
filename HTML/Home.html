@@ -1,63 +1,59 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <link rel="stylesheet" href="Home.css">
+  <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Drawing board</title>
-
+    <link rel="stylesheet" href="Home.css">
 </head>
+
 <body>
   <div class="main">
-    <div class="test">
-      <img src="logo.jpg" class="logo">
+    <div class="navbar">
+      <img src ="./The Plan Logo.png" alt ="The Plan Logo" class="logo">
         <h1>The Plan</h1>
-      <img src="guy.jpg" class="user-pic" onclick="toggleMenu()">
 
-      <div class="main-menu" id="hidden">
+    <div class = "user-menu-wrapper">
+      <img src = "guy.jpg" class = "user-pic" alt = "User Picture">
+
+      <div class="main-menu">
         <div class="sub-menu">
           <div class="user-info">
-              <img src="guy.jpg">
-              <h3> User name</h3>
+              <img src="guy.jpg" alt = "User">
+              <h3> Username </h3>
           </div>
           <hr>
-
           <a href="#" class="sub-menu-link">
-            <img src="guy.jpg">
+            <img src="guy.jpg" alt = "Edit Profile" >
             <p>Edit Profile</p>
-            <span>></span>
+            <span>>&gt;</span>
           </a>
           <a href="#" class="sub-menu-link">
-            <img src="download.png">
+            <img src="download.png" alt = "Settings">
             <p>Settings</p>
-            <span>></span>
+            <span>&gt;</span>
           </a>
           <a href="#" class="sub-menu-link">
-            <img src="import.png">
-            <p>Import/Export calendar</p>
-            <span>></span>
+            <img src="import.png" alt = "Import">
+            <p>Import/Export Calendar</p>
+            <span>>&gt;</span>
           </a>
           <a href="#" class="sub-menu-link">
-            <img src="logout.jpg">
+            <img src="logout.jpg" alt = "Logout">
             <p>Logout</p>
-            <span>></span>
+            <span>>&gt;</span>
           </a>
-
         </div>
       </div>
-
     </div>
   </div>
-  <div class="small-divver">
-    <div class="oneb"><button class="test-button">Calendar</button></div></a>
-    <div class="twob"><button class="test-button">To do list</button></div>
-    <div class="threeb"><button class="test-button">Filters</button></div>
-  </div>
-  <script>
-    let subMenu = document.getElementById("hidden");
+</div>
 
-    function toggleMenu(){
-      subMenu.classList.toggle("open-menu");
-    }
-  </script>
+  <div class="sidebar">
+    <button class = "nav-button">Calendar</button>
+    <button class = "nav-button">To-Do</button>
+    <button class = "nav-button">Filters</button>
+  </div>
 </body>
 </html>
