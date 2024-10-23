@@ -44,7 +44,7 @@
 
 .main-menu {
   position: absolute;
-  top: 110%;
+  top: 100%;
   right: 0;
   width: 300px;
   max-height: 0px;
@@ -61,6 +61,10 @@
   max-height:400px;
   opacity: 1;
   transform: translateY(0);
+}
+
+.user-menu-wrapper:hover .user-pic {
+  pointer-events: none;
 }
 
 .sub-menu {
