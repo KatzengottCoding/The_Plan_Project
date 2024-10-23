@@ -14,6 +14,10 @@
     padding: 0;
 }
 
+header {
+    background-color: white;
+    padding: 2px;
+}
 /* Styles the words throughout the webpage*/
 body {
     font-family: Poppins, sans-serif;
@@ -23,8 +27,8 @@ body {
 }
 /* Style of the logo size*/
 .logo{
-    width: 500px;
-    height: 500px;
+    width: 400px;
+    height: 400px;
 }
 
 /*The container the logo is in*/
@@ -42,7 +46,7 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: calc(40vh - 200px); /* Full height minus logo space */
+    height: calc(40vh - 100px); /* Full height minus logo space */
     padding: 5rem;
 }
 
