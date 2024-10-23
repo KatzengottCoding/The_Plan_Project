@@ -8,12 +8,6 @@
     --error-color: #ff4b5c;
 }
 
-/* Reset margin and padding for consistent spacing */
-* {
-    margin: 0;
-    padding: 0;
-}
-
 .modal {
     display: none;
     position: fixed;
