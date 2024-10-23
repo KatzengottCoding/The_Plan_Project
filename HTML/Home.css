@@ -1,3 +1,13 @@
+:root {
+  --text-dark: hsl(240, 54%, 15%);
+  --text-light: hsl(242, 18%, 64%);
+  --primary: hsl(222, 98%, 60%);
+  --primary-lighter: hsl(240, 33%, 86%);
+  --primary-gradient:
+      linear-gradient(to right, #3671fd, #6f31ff);
+  --error-color: #ff4b5c;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -8,7 +18,7 @@
 .main {
   width: 100%;
   min-height: 100vh;
-  background: linear-gradient(to right, #FF6F61, #FF3D3D);
+  background: var(--primary-gradient);
   color: black;
 }
 
@@ -16,8 +26,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 10%;
-  background-color: #ffffff;
+  padding: 5px 10%;
+  background-color: rgb(252, 151, 0);
   position: relative;
 }
 
@@ -115,19 +125,19 @@
 }
 
 .sidebar {
-  position: fixed;
-  top: 150px;
-  background-color: #333;
-  display:flex;
-  flex-direction:row;
+  background: var(--primary-gradient);
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: row;
   align-items: center;
-  padding-top: 20px;
+  justify-content: center;
 }
 
 .nav-button {
   background: none;
   border: 2px solid #ff6f61;
-  color: #ff6f61;
+  color: white;
   border-radius: 25px;
   padding: 10px;
   margin: 15px 0;
@@ -143,7 +153,7 @@
 }
 
 h1 {
-  color:orange;
+  color: var(--primary);
   font-weight: 700;
   text-align: center;
 }
