@@ -6,16 +6,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homepage</title>
     <link rel="stylesheet" href="Home.css">
+     <!--bootstrap css-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 </head>
 
 <body>
-  <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+  <!--pullout menu does not work if the php is not commented out for now
+  <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">!-->
   <div class="main">
     <div class="navbar">
       <img src ="./The Plan Logo.png" alt ="The Plan Logo" class="logo">
         <h1>The Plan</h1>
+        <a href = "Signup.html">Sign in here</a>
 
     <div class = "user-menu-wrapper">
+      
       <img src = "guy.jpg" class = "user-pic" alt = "User Picture">
 
       <div class="main-menu">
@@ -52,11 +57,70 @@
 
   <div class="sidebar">
     <button class = "nav-button">Calendar</button>
-    <button class = "nav-button">To-Do</button>
+    <!--to do list toggle button-->
+    <button class = "nav-button" data-bs-toggle="offcanvas" data-bs-target="#pullout">To-do list</button>
     <button class = "nav-button">Filters</button>
   </div>
 
 </div>
   </form>
+  <!--pullout menu-->
+  <div class="offcanvas offcanvas-start" tabindex="-1" id="pullout" aria-labelledby="sidebar-label">
+    <div class="offcanvas-header">
+      <h1 class="offcanvas-title" id="pullout">
+        To-do list
+      </h1>
+    </div>
+    <div class="offcanvas-body"><!--meat of the menu-->
+    <div class="form-check"><!--checkboxes we can implement for the to do list-->
+      <input class="form-check-input" type="checkbox" value="" id="flexCheckIndeterminate">
+      <label class="form-check-label" for="flexCheckIndeterminate">
+        Indeterminate checkbox
+      </label>
+    </div>
+    <br>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="flexCheckIndeterminate">
+      <label class="form-check-label" for="flexCheckIndeterminate">
+        Indeterminate checkbox
+      </label>
+    </div>
+    <br>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="flexCheckIndeterminate">
+      <label class="form-check-label" for="flexCheckIndeterminate">
+        Indeterminate checkbox
+      </label>
+    </div>
+    <br>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" value="" id="flexCheckIndeterminate">
+      <label class="form-check-label" for="flexCheckIndeterminate">
+        Indeterminate checkbox
+      </label>
+    </div>
+  </div><!--offcanvas body end-->
+    <div class="offcanvas-footer">
+      <a href="#" data-bs-toggle="modal"data-bs-target="#mymodal" data-bs-dismiss="offcanvas"> Add to THE PLAN...</a><!--reference to modal and dismisses pullout menu-->
+    </div>
+  
+  </div>
+  <div class="modal" id="mymodal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          
+          <h1 class="modal-title">Add to THE PLAN</h1>
+        </div>
+        <div class="modal-body">
+          <label for="tasks">Enter task:</label>
+          <input type="text" id="tasks" name="tasks"><br><br>
+          
+        </div><!--modal body end-->
+      </div><!--modal content end-->
+    </div><!--modal-dialogue end-->
+  </div><!--modal end-->
+  <!--bootstrap js-->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 </body>
 </html>
