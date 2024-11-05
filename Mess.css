@@ -1,3 +1,34 @@
+:root {
+    --text-dark: hsl(240, 54%, 15%);
+    --text-light: hsl(242, 18%, 64%);
+    --primary: hsl(222, 98%, 60%);
+    --primary-lighter: hsl(240, 33%, 86%);
+    --primary-gradient:
+        linear-gradient(to right, #3671fd, #6f31ff);
+    --error-color: #ff4b5c;
+}
+
+body {
+    font-family: Poppins, sans-serif;
+    background-color: #ffffff;
+    align-items: center;
+    padding: 1rem;
+}
+
+.header {
+    background: var(--primary-gradient);
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: #333;
+}
+
 .chat-container {
     width: 300px;
     border: 1px solid #ccc;
@@ -18,4 +49,38 @@
 
 #send-button {
     padding: 5px 10px;
+}
+
+.message-container {
+    display: flex;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.message-list {
+    width: 30%;
+    border-right: 1px solid #ccc;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.message-summary {
+    border-bottom: 1px solid #ccc;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.message-summary:hover {
+    background-color: #f0f0f0;
+}
+
+.timestamp {
+    font-size: 0.8em;
+    color: #999;
+}
+
+.message-detail {
+    width: 70%;
+    padding: 20px;
+    overflow-y: auto;
 }
