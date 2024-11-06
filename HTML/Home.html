@@ -103,6 +103,8 @@
   </div><!--offcanvas body end-->
     <div class="offcanvas-footer">
       <a href="#" data-bs-toggle="modal"data-bs-target="#mymodal" data-bs-dismiss="offcanvas"> Add to THE PLAN...</a><!--reference to modal and dismisses pullout menu-->
+      <br>
+      <a href="#" data-bs-toggle="modal"data-bs-target="#deletemodal" data-bs-dismiss="offcanvas">Remove from THE Plan...</a><!--reference to deletion modal and dismisses pullout menu-->
     </div>
   
   </div>
@@ -114,13 +116,80 @@
           <h1 class="modal-title">Add to THE PLAN</h1>
         </div>
         <div class="modal-body">
-          <label for="tasks">Enter task:</label>
-          <input type="text" id="tasks" name="tasks"><br><br>
+          <!--replace with where to send info-->
+        <!-- <form action="test.php" method="post" onkeydown="return event.key != 'Enter';">-->
+         <div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1">Task name</span>
+  </div>
+  <input type="text" id="tasks" name="tasks" class="form-control" placeholder="Type here" aria-label="Task name" aria-describedby="Enter task name">
+</div><!--end of task name div-->
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1">Task</span>
+  </div>
+  <input type="text" id="content" name="content" class="form-control" placeholder="Type here" aria-label="content" aria-describedby="Enter task">
+</div><!--end of content div-->
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1">Category</span>
+  </div>
+  <input type="text" id="category" name="category" class="form-control" placeholder="Type here" aria-label="Category" aria-describedby="Enter category of task">
+</div><!--end of category div-->
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1">Additional notes</span>
+  </div>
+  <input type="text" id="notes" name="notes" class="form-control" placeholder="Type here" aria-label="Username" aria-describedby="basic-addon1">
+</div><!--end of notes div-->
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1">Start date</span>
+  </div>
+  <input type="date" id="start_date" name="start_date" class="form-control"  aria-label="Start date" aria-describedby="start date">
+</div><!--end of start date div-->
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1">Start time</span>
+  </div>
+  <input type="time" id="start_time" name="start_time" class="form-control"  aria-label="Start time" aria-describedby="Start time">
+</div><!--end of start time div-->
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1">End date</span>
+  </div>
+  <input type="date" id="end_date" name="end_date" class="form-control"  aria-label="End date" aria-describedby="end date">
+</div><!--end of end date div-->
+<div class="input-group mb-3">
+  <div class="input-group-prepend">
+    <span class="input-group-text" id="basic-addon1">End time</span>
+  </div>
+  <input type="time" id="end_time" name="end_time" class="form-control"  aria-label="end time" aria-describedby="end time">
+</div><!--end of end time div-->
+
+          <button type="submit" class="btn btn-primary">Submit</button>
+         </form>
+        </div><!-- add modal body end-->
+      </div><!--add modal content end-->
+    </div><!--add modal-dialogue end-->
+  </div><!--add modal end-->
+  <div class="modal" id="deletemodal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
           
-        </div><!--modal body end-->
-      </div><!--modal content end-->
-    </div><!--modal-dialogue end-->
-  </div><!--modal end-->
+          <h1 class="modal-title">Removal from THE Plan</h1>
+        </div>
+        <div class="modal-body">
+         <form action="test.php" method="post">
+          <label for="tasks">Enter task:</label>
+          <input type="text" id="tasks" name="tasks" placeholder="Type here"><br><br>
+          <button type="submit" class="btn btn-primary">Submit</button>
+         </form>
+        </div><!--delete modal body end-->
+      </div><!--delete modal content end-->
+    </div><!--delete modal-dialogue end-->
+  </div><!--delete modal end-->
   <!--bootstrap js-->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
 </body>
