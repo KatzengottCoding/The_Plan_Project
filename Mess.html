@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox</title>
+    <link rel="stylesheet" href="Mess.css">
+</head>
+<body>
+    <header class="header">
+        <h1>Inbox</h1>
+    </header>
+    
+    <div class="message-container">
+        <div class="message-list">
+            <div class="message-summary" onclick="showMessage('Message content goes here')">
+                <p><strong>Sender Name</strong></p>
+                <p>Message preview...</p>
+                <p class="timestamp">Date & Time</p>
+            </div>
+        </div>
+
+        <div class="message-detail">
+            <p id="full-message">Select a message to view its content.</p>
+        </div>
+
+        <button id = "reply-button">Reply</button>
+
+    </div>
+
+    <script>
+        function showMessage(content) {
+            document.getElementById('full-message').innerText = content;
+        }
+    </script>
+</body>
+</html>
