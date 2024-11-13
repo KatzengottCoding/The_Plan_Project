@@ -4,7 +4,7 @@ include("database.php");
 session_start();
 $user_id = $_SESSION['id'];
 
-$display_query = "SELECT event_id, event_name, event_start_date, event_end_date, id FROM calendar_event_master WHERE id = '$user_id'";            
+$display_query = "SELECT event_id, event_name AS title, event_start_date AS start, event_end_date AS end, event_type, event_note, id FROM calendar_event_master";            
 $results = mysqli_query($conn,$display_query);   
 $count = mysqli_num_rows($results);  
 
@@ -15,12 +15,29 @@ if($count>0)
 	while($data_row = mysqli_fetch_array($results, MYSQLI_ASSOC))
 	{	
 	$data_arr[$i]['event_id'] = $data_row['event_id'];
-	//$data_arr[$i]['id'] = $data_row['id'];
-	$data_arr[$i]['title'] = $data_row['event_name'];
-	$data_arr[$i]['start'] = date("Y-m-d", strtotime($data_row['event_start_date']));
-	$data_arr[$i]['end'] = date("Y-m-d", strtotime($data_row['event_end_date']));
-	$data_arr[$i]['color'] = 'green'.substr(uniqid(),-6); // 'green'; pass colour name
-	//$data_arr[$i]['url'] = 'https://www.shinerweb.com';
+	$data_arr[$i]['title'] = $data_row['title'];
+	$data_arr[$i]['start'] = $data_row['start'];
+	$data_arr[$i]['end'] = $data_row['end'];
+	$data_arr[$i]['event_type'] = $data_row['event_type'];
+	$data_arr[$i]['event_note'] = $data_row['event_note'];
+
+	switch($data_row['event_type']) {
+		case 'work':
+			$data_arr[$i]['color'] = '#00BFFF';
+			break;
+		case 'personal':
+			$data_arr[$i]['color'] = 'green';
+			break;
+		case 'school':
+			$data_arr[$i]['color'] = 'pink';
+			break;
+		case 'other':
+			$data_arr[$i]['color'] = '#FFD700';
+			break;
+		default:
+			$data_arr[$i]['color'] = 'grey';
+		}		
+
 	$i++;
 	}
 	

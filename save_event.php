@@ -2,24 +2,37 @@
     session_start();
     include("database.php");
 
-    if (!isset($_SESSION['id'])) {
-        $data = array('status' => false, 'msg' => 'User not logged in.');
-        echo json_encode($data);
-        exit();
-    }
+    $response = array('status' => false, 'msg' => '');
 
+    $event_id = $_POST['event_id']; 
     $event_name = $_POST['event_name'];
-    $event_start_date = date("Y-m-d", strtotime($_POST['event_start_date']));
-    $event_end_date = date("Y-m-d", strtotime($_POST['event_end_date']));
+    $event_start_date = $_POST['event_start_date'];
+    $event_end_date = $_POST['event_end_date'];
+    $event_type = $_POST['event_type'];
+    $event_note = $_POST['event_note'];
     $user_id = $_SESSION['id'];
 
-    $insert_query = "INSERT INTO `calendar_event_master` (`event_name`, `event_start_date`, `event_end_date`, `id`) VALUES ('".$event_name."', '".$event_start_date."', '".$event_end_date."', '".$user_id."')";
-    if(mysqli_query($conn, $insert_query)){
-        $data = array('status' => true,'msg' => 'Event added successfully.');
+
+if (isset($_POST['event_id']) && isset($_POST['event_name']) && isset($_POST['event_start_date']) && isset($_POST['event_end_date']) && isset($_SESSION['id']) && isset($_POST['event_type'])){
+    
+    // Insert event into the database
+    $sql = "INSERT INTO calendar_event_master (event_id, event_name, event_start_date, event_end_date, event_type, event_note, id) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("isssssi", $event_id, $event_name, $event_start_date, $event_end_date, $event_type, $event_note, $user_id);
+
+        if ($stmt->execute()) {
+            $response['status'] = true;
+            $response['msg'] = 'Event added successfully!';
+        } else {
+            $response['msg'] = 'Error adding event: ' . $stmt->error;
+        }
+
+        $stmt->close();
+    } else {
+        $response['msg'] = 'Required fields missing!';
     }
-    else{
-        error_log("Database Error: " . mysqli_error($conn)); // Log the error
-        $data = array('status' => false,'msg' => 'Event not added.');
-    }
-    echo json_encode($data);
+
+    echo json_encode($response);
+
+    $conn->close();
 ?>
