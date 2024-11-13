@@ -14,7 +14,9 @@ socket.onmessage = (event) => {
 // Send message to server
 sendButton.addEventListener('click', () => {
   const message = messageInput.value;
+  if (message) {
   socket.send(message);
   messageInput.value = ''; // Clear input
+  }
 });
 
