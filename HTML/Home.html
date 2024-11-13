@@ -60,7 +60,27 @@
     <!--to do list toggle button-->
     <button class = "nav-button" data-bs-toggle="offcanvas" data-bs-target="#pullout">To-do list</button>
     <button class="nav-button" onclick="location.href='Mess.html'">Inbox</button> 
-    <button class = "nav-button">Filters</button>
+    <button class = "nav-button" data-bs-toggle="dropdown"  data-bs-target="#placeholder" aria-haspopup="true" aria-expanded="false">Filters</button>
+    <div class="dropdown-menu dropdown-menu-right" id=placeholder>
+    <form action="bs.php" method="post" onkeydown="return event.key != 'Enter';">
+    <div class="form-check form-switch">
+  <input class="form-check-input" type="checkbox" id="def" value="1" name="work" checked>
+  <label class="form-check-label" for="flexSwitchCheckDefault">Work</label>
+
+</div><!--radio button end-->
+<div class="form-check form-switch">
+  <input class="form-check-input" type="checkbox" id="def" value="1" name="school" checked>
+  <label class="form-check-label" for="flexSwitchCheckDefault">School</label>
+
+</div><!--radio button end-->
+<div class="form-check form-switch">
+  <input class="form-check-input" type="checkbox" id="def" value="1" name="personal" checked>
+  <label class="form-check-label" for="flexSwitchCheckDefault">Personal</label>
+
+</div><!--radio button end-->
+<button type="submit" class="btn btn-primary">Done</button>
+</form> <!--form end-->
+  </div><!--dropdown menu end-->
   </div>
 
 </div>
