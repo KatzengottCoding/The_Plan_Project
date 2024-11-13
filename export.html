@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import/Export Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 10px;
+            color: white;
+            background-color: #007BFF;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        input[type="file"] {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Import Data</h2>
+    <p>Select a file to import (e.g., CSV, JSON):</p>
+    <input type="file" id="importFile" accept=".csv, .json">
+    <button class="btn" onclick="importData()">Import</button>
+</div>
+
+<div class="container" style="margin-top: 20px;">
+    <h2>Export Data</h2>
+    <p>Click below to export your data:</p>
+    <button class="btn" onclick="exportData()">Export</button>
+</div>
+
+<script>
+    function importData() {
+        const fileInput = document.getElementById('importFile');
+        if (fileInput.files.length === 0) {
+            alert("Please select a file to import.");
+            return;
+        }
+        const file = fileInput.files[0];
+        alert("File '" + file.name + "' is ready to be imported.");
+        // Add your file reading and data processing logic here
+    }
+
+    function exportData() {
+        // Sample data for export (replace with your own data)
+        const data = [
+            { name: "John", age: 30 },
+            { name: "Jane", age: 25 }
+        ];
+        
+        const jsonData = JSON.stringify(data);
+        const blob = new Blob([jsonData], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "data.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+:root {
+    --text-dark: hsl(240, 54%, 15%);
+    --text-light: hsl(242, 18%, 64%);
+    --primary: hsl(222, 98%, 60%);
+    --primary-lighter: hsl(240, 33%, 86%);
+    --primary-gradient:
+        linear-gradient(to right, #3671fd, #6f31ff);
+    --error-color: #ff4b5c;
+}
+
+/* Reset margin and padding for consistent spacing */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: white;
+    padding: 2px;
+}
+/* Styles the words throughout the webpage*/
+body {
+    font-family: Poppins, sans-serif;
+    background-color: #ffffff;
+    align-items: center;
+    padding: 1rem;
+}
+/* Style of the logo size*/
+.logo{
+    width: 400px;
+    height: 400px;
+}
+
+/*The container the logo is in*/
+.logo-container {
+    display:flex;
+    justify-content:center;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    padding: 2rem;
+}
+
+/* Main container styling */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: calc(40vh - 100px); /* Full height minus logo space */
+    padding: 5rem;
+}
+
+/*Stlye of the First Container*/
+.content-container {
+    background-color:
+        hsla (0, 0%, 100%, 0.8);
+    backdrop-filter: blur(20px);
+    padding: 2rem;
+    width: 50%;
+    border-radius: 5px;
+    color: var(--text-dark);
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Focuses on how to font looks for <h1> in the First Container*/
+.section-heading {
+    font-weight: 300;
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/*Focuses on the size and color of the <p> in the First Container*/
+.section-paragraph {
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+
+
+/* Form and content styling */
+.form-wrapper {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+/*Spacing for <h2>*/
+.form-wrapper h2{
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    color: var(--primary);
+}
+
+/* Spacing for <p>*/
+.form-wrapper p{
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+/*How the Email and Password containers look*/
+.input-container {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem; /* Add space between form inputs */
+}
+
+/*Look of the Email and Password titles*/
+.form-group {
+    font-weight: 500;
+    margin-bottom: 2rem;
+}
+
+/*Style for the input containers for Email and Password*/
+.form-group input {
+    padding: 0.75rem;
+    border: 2px solid var(--primary-lighter);
+    border-radius: 2px;
+    width: 90%;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+    text-align: center;
+}
+
+/*Shows the user what container they currently have selected*/
+.form-group input:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+/*Spacing for the Remember Me checkbox and Forgot password link*/
+.remember-forget {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+/*The spacing and font for the OR divider*/
+.or-divider {
+    margin: 2rem 0;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Login Button styling */
+.login-btn {
+    font-size: 18px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/*Login Button Animation*/
+.login-btn:hover {
+    background: var(--primary-gradient);
+    transform: scale(1.02);
+}
+
+/*Style of Google Sign-In container*/
+.google-signin {
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    padding: 0.5rem 1.5rem;
+    background-color: white;
+    border: 1px solid #ffffff;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    color: var(--primary);
+}
+
+/*Size of Google logo*/
+.google-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+/*Color shading for hovering over Google Container*/
+.google-signin:hover {
+    background-color: #ffffff;
+    transform: scale(1.05);
+}
+
+/* Animation for Google Icon*/
+.google-signin:hover .google-logo {
+    transform: rotate(360deg);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: var(--primary);
+    margin: 15% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 400px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content input {
+    width: 90%;
+    padding: 0.75rem;
+    margin: 1rem 0;
+    border: 1px solid var(--primary-lighter);
+    border-radius: 2px;
+}
+
+.modal-content button {
+    font-size: 16px;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+}
+
+.modal-content button:hover {
+    background: var(--primary-gradient);
+    transform: scale(1.05);
+}
