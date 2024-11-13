@@ -10,8 +10,9 @@
     <header class="header">
         <h1>Inbox</h1>
     </header>
-    
+
     <div class="message-container">
+        <!-- Existing message list and detail code -->
         <div class="message-list">
             <div class="message-summary" onclick="showMessage('Message content goes here')">
                 <p><strong>Sender Name</strong></p>
@@ -24,22 +25,56 @@
             <p id="full-message">Select a message to view its content.</p>
         </div>
 
-        <div class = "send message">
-            <input type = "text" id = "message-input" placeholder="Type your message here. . .">
-            <button id = "send-button">Send</button>
-        </div>
-
         <div class = "reply-message">
-            <input type = "text" id = "message-input"> 
             <button id = "reply-button">Reply</button>
         </div>
-        
 
+        <!-- Send Button to open Modal -->
+        <button id="open-modal-button">Compose Message</button>
+
+        <!-- Modal Structure -->
+        <div id="compose-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-button" onclick="closeModal()">&times;</span>
+                <h2>Compose Message</h2>
+                <input type="text" id="recipient-input" placeholder="Recipient Username">
+                <textarea id="modal-message-input" placeholder="Type your message here..."></textarea>
+                <button id="send-modal-button" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
     </div>
 
     <script>
-        function showMessage(content) {
-            document.getElementById('full-message').innerText = content;
+        // JavaScript for Modal Functionality
+        const modal = document.getElementById("compose-modal");
+        const openModalButton = document.getElementById("open-modal-button");
+
+        openModalButton.onclick = function() {
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        function sendMessage() {
+            const recipient = document.getElementById("recipient-input").value;
+            const message = document.getElementById("modal-message-input").value;
+            
+            // Placeholder logic for sending the message
+            console.log(`Message to ${recipient}: ${message}`);
+            
+            // Clear the modal inputs and close the modal
+            document.getElementById("recipient-input").value = '';
+            document.getElementById("modal-message-input").value = '';
+            closeModal();
+        }
+
+        // Close the modal when clicking outside of it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
         }
     </script>
 </body>
