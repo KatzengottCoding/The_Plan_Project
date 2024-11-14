@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +20,8 @@
     <div class = "container">
         <div class = "row">
             <div class="col-lg-12">
-                <h5 align="center">The Plan</h5>
+                <h3 align="center">The Plan</h5>
+                <a href="To-Do.php">Return home</a>
                 <div id="calendar"></div>
             </div>
         </div>
@@ -46,16 +48,37 @@
                             </div>
                         </div>
                         <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="event_type">Event Type</label>
+                                    <select id="event_type" name="event_type" class="form-control">
+                                        <option value="work">Other</option>
+                                        <option value="personal">Work</option>
+                                        <option value="school">School</option>
+                                        <option value="other">Personal</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">  
+                                <div class="form-group">
+                                <label for="event_note">Event notes</label>
+                                <input type="text" name="event_note" id="event_note" class="form-control" placeholder="Optional">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
                             <div class="col-sm-6">  
                                 <div class="form-group">
                                 <label for="event_start_date">Event start</label>
-                                <input type="date" name="event_start_date" id="event_start_date" class="form-control onlydatepicker" placeholder="Event start date">
+                                <input type="datetime-local" name="event_start_date" id="event_start_date" class="form-control onlydatepicker" placeholder="Event start date">
                                 </div>
                             </div>
                             <div class="col-sm-6">  
                                 <div class="form-group">
                                 <label for="event_end_date">Event end</label>
-                                <input type="date" name="event_end_date" id="event_end_date" class="form-control" placeholder="Event end date">
+                                <input type="datetime-local" name="event_end_date" id="event_end_date" class="form-control" placeholder="Event end date">
                                 </div>
                             </div>
                         </div>
@@ -89,22 +112,32 @@
                 title: result[i].title,
                 start: result[i].start,
                 end: result[i].end,
+                event_type: result[i].event_type,
+                event_note: result[i].event_note,
                 id: result[i].id,
                 color: result[i].color,
-                //url: result[i].url
+                allDay: false
             }); 	
         })
         var calendar = $('#calendar').fullCalendar({
+            header: {
+                left: 'prev, next, today',
+                center: 'title',
+                right: 'month, agendaWeek'
+            },
+            
             defaultView: 'month',
              timeZone: 'local',
             editable: true,
             selectable: true,
             selectHelper: true,
             select: function(start, end) {
+                var startDate = moment(start).format('YYYY-MM-DD') + 'T00:00';
+                
                 $('#event_id').val('');
                 $('#event_name').val('');
-                $('#event_start_date').val(moment(start).format('YYYY-MM-DD'));
-                $('#event_end_date').val(moment(end).format('YYYY-MM-DD'));
+                $('#event_start_date').val(startDate);
+                $('#event_end_date').val(startDate);
                 
                 $('#modalLabel').text('Add New Event');
                 $('#saveBtn').text('Save Event');
@@ -131,8 +164,10 @@
     var event_name = $("#event_name").val();
     var event_start_date = $("#event_start_date").val();
     var event_end_date = $("#event_end_date").val();
+    var event_type = $("#event_type").val();
+    var event_note = $("#event_note").val();
     
-    if (event_name == "" || event_start_date == "" || event_end_date == "") {
+    if (event_name == "" || event_start_date == "" || event_end_date == "" || event_type == "") {
         alert("Please enter all required details.");
         return false;
     }
@@ -145,7 +180,9 @@
             event_id: event_id,
             event_name: event_name, 
             event_start_date: event_start_date, 
-            event_end_date: event_end_date 
+            event_end_date: event_end_date, 
+            event_type: event_type,
+            event_note: event_note
         },
         success: function(response) {
             $('#event_entry_modal').modal('hide');
@@ -167,8 +204,10 @@
 function openEditModal(event) {
     $('#event_id').val(event.event_id);
     $('#event_name').val(event.title);
-    $('#event_start_date').val(moment(event.start).format('YYYY-MM-DD'));
-    $('#event_end_date').val(moment(event.end).format('YYYY-MM-DD'));
+    $('#event_start_date').val(moment(event.start).format('YYYY-MM-DDTHH:mm'));
+    $('#event_end_date').val(moment(event.end).format('YYYY-MM-DDTHH:mm'));
+    $('#event_type').val(event.event_type);
+    $('#event_note').val(event.event_note);
     
     $('#modalLabel').text('Edit Event');
     $('#saveBtn').text('Update Event');
