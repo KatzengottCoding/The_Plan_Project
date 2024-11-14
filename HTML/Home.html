@@ -156,7 +156,12 @@
   <div class="input-group-prepend">
     <span class="input-group-text" id="basic-addon1">Category</span>
   </div>
-  <input type="text" id="category" name="category" class="form-control" placeholder="Type here" aria-label="Category" aria-describedby="Enter category of task">
+ <select class="form-select" id="category" name="category" required>
+    <option value=""selected>Select a category</option>
+    <option value="Work">Work</option>
+    <option value="Personal">Personal</option>
+    <option value="School">School</option>
+</select><!--category selection end-->
 </div><!--end of category div-->
 <div class="input-group mb-3">
   <div class="input-group-prepend">
