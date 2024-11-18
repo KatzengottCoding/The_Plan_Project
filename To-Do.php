@@ -3,7 +3,7 @@ session_start();
 include("database.php"); // Ensure this points to your database connection file
 
 // Fetch tasks from the database
-$sqlTasks = "SELECT task_name, category, notes, due_date FROM tasks";
+$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks";
 $resultTasks = $conn->query($sqlTasks);
 
 
@@ -34,6 +34,48 @@ $resultTasks = $conn->query($sqlTasks);
         } 
         $conn->close();
     }
+    // Process task update on form submission
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['tasks_id'])) {
+    $task_name = $_POST['task_name'];
+    $notes = $_POST['notes'];
+    $category = $_POST['category'];
+    $due_date = $_POST['due_date'];
+    $tasks_id = $_POST['tasks_id'];
+
+    if (!empty($task_name)) {
+        // Update task in the database
+        $sqlUpdate = "UPDATE tasks SET task_name=?, category=?, notes=?, due_date=? WHERE tasks_id=?";
+        $stmt = $conn->prepare($sqlUpdate);
+        $stmt->bind_param("ssssi", $task_name, $category, $notes, $due_date, $tasks_id);
+
+        if ($stmt->execute()) {
+            echo "<script>alert('Task updated successfully');</script>";
+            header("Location: To-Do.php"); 
+            exit();
+        } else {
+            echo "Error: " . $sqlUpdate . "<br>" . $conn->error;
+        }
+    }
+}
+
+// Process task deletion
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['tasks_id'])) {
+    $tasks_id = intval($_POST['tasks_id']);
+
+    if(!empty($tasks_id)) {
+    $sqlDelete = "DELETE FROM tasks WHERE tasks_id=?";
+    $stmt = $conn->prepare($sqlDelete);
+    $stmt->bind_param("i", $tasks_id);
+
+    if ($stmt->execute()) {
+        echo "<script>alert('Task deleted successfully');</script>";
+        header("Location: To-Do.php"); 
+        exit();
+    } else {
+        echo "Error: " . $sqlDelete . "<br>" . $conn->error;
+        }
+    }       
+}
 ?>
 
 <!DOCTYPE html>
@@ -71,11 +113,14 @@ $resultTasks = $conn->query($sqlTasks);
         <div class="offcanvas-body">
             <?php if ($resultTasks && $resultTasks->num_rows > 0): ?>
                 <?php while($task = $resultTasks->fetch_assoc()): ?>
+                    <div class="task-item">
                     <div class="form-check">
                         <input class="form-check-input" type="checkbox" id="task_<?php echo $task['task_name']; ?>">
                         <label class="form-check-label" for="task_<?php echo $task['task_name']; ?>">
                             <?php echo htmlspecialchars($task['task_name']); ?>
                         </label>
+                </div>
+                 
                     </div>
                     <br>
                 <?php endwhile; ?>
@@ -121,9 +166,86 @@ $resultTasks = $conn->query($sqlTasks);
             </div>
         </div>
     </div>
+    <div class="modal" id="deleteModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title">Remove from THE Plan</h1>
+                </div>
+                <div class="modal-body">
+            <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                    <div class="input-group mb-3">
+                        <input type="hidden" id="tasks_id" name="tasks_id">
+                        <span class="input-group-text">Task name</span>
+                        <input type="text" name="task_name" id="task_name" class="form-control" placeholder="Type here">
+                    </div>
+            <button type="submit" class="btn btn-danger">Delete</button>
+         </form>
+        </div>
+            </div>
+        </div>
+    </div>
 
-   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
- 
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title">Edit THE Plan</h1>
+                </div>
+                <div class="modal-body">
+                    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                        <div class="input-group mb-3">
+                            <input type="hidden" id="tasks_id" name="tasks_id">
+                            <span class="input-group-text">Task name</span>
+                            <input type="text" name="task_name" id="task_name" class="form-control" placeholder="Type here">
+                        </div>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">Category</span>
+                            <input type="text" name="category" id="category" class="form-control" placeholder="Type here">
+                        </div>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">Additional notes</span>
+                            <input type="text" name="notes" id="notes" class="form-control" placeholder="Type here">
+                        </div>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text">Due date</span>
+                            <input type="datetime-local" name="due_date" id="due_date" class="form-control onlydatepicker" placeholder="Due date">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+   <script>
+       const deleteModal = document.getElementById('deleteModal');
+    deleteModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const taskId = button.getAttribute('data-task-id');
+        document.getElementById('tasks_id').value = taskId;
+        
+    });
+
+        const editModal = document.getElementById('editModal');
+        editModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const taskId = button.getAttribute('data-task-id');
+            const taskName = button.getAttribute('data-task-name');
+            const category = button.getAttribute('data-category');
+            const notes = button.getAttribute('data-notes');
+            const dueDate = button.getAttribute('data-due-date');
+
+            document.getElementById('tasks_id').value = taskId;
+            document.getElementById('task_name').value = taskName;
+            document.getElementById('category').value = category;
+            document.getElementById('notes').value = notes;
+            document.getElementById('due_date').value = dueDate;
+        });
+    </script>
 </body>
 </html>
 
