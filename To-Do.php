@@ -177,9 +177,16 @@ $resultTasks = $conn->query($sqlTasks);
                             <input type="text" name="task_name" id="task_name" class="form-control" placeholder="Type here">
                         </div>
                         <div class="input-group mb-3">
-                            <span class="input-group-text">Category</span>
-                            <input type="text" name="category" id="category" class="form-control" placeholder="Type here">
-                        </div>
+                            <div class="input-group-prepend">
+                            <span class="input-group-text" id="basic-addon1">Category</span>
+                          </div>
+                          <select class="form-select" id = "category" name="category" required>
+                            <option value=""selected>Select a category</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="School">School</option>
+                            </select>
+                            </div><!--end of category div-->
                         <div class="input-group mb-3">
                             <span class="input-group-text">Additional notes</span>
                             <input type="text" name="notes" id="notes" class="form-control" placeholder="Type here">
