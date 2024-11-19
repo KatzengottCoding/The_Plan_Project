@@ -5,77 +5,6 @@ include("database.php"); // Ensure this points to your database connection file
 // Fetch tasks from the database
 $sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks";
 $resultTasks = $conn->query($sqlTasks);
-
-
-    // Process task addition on form submission
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        $task_name = $_POST['task_name']; 
-        $notes = $_POST['notes']; 
-        $category = $_POST['category']; 
-        $due_date = $_POST['due_date'];
-        $user_id = $_SESSION['id'];
-        $tasks_id = $_POST['tasks_id']; 
-
-        if (!empty($task_name)) {
-            // Insert task into the database
-            $sqlInsert = "INSERT INTO tasks (tasks_id, task_name, category, notes, due_date, id) VALUES (?,?,?,?,?,?)";
-            $stmt = $conn->prepare($sqlInsert);
-            $stmt->bind_param("issssi", $tasks_id, $task_name, $category, $notes, $due_date, $user_id);
-
-            if ($stmt->execute()) {
-                // Display success message in a JavaScript alert
-                echo "<script>alert('Task added successfully');</script>";
-                header("Location: To-Do.php"); // Replace "To-Do.php" with the appropriate filename if different
-                exit();
-                
-            } else {
-                echo "Error: " . $sqlInsert . "<br>" . $conn->error;
-            }
-        } 
-        $conn->close();
-    }
-    // Process task update on form submission
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['tasks_id'])) {
-    $task_name = $_POST['task_name'];
-    $notes = $_POST['notes'];
-    $category = $_POST['category'];
-    $due_date = $_POST['due_date'];
-    $tasks_id = $_POST['tasks_id'];
-
-    if (!empty($task_name)) {
-        // Update task in the database
-        $sqlUpdate = "UPDATE tasks SET task_name=?, category=?, notes=?, due_date=? WHERE tasks_id=?";
-        $stmt = $conn->prepare($sqlUpdate);
-        $stmt->bind_param("ssssi", $task_name, $category, $notes, $due_date, $tasks_id);
-
-        if ($stmt->execute()) {
-            echo "<script>alert('Task updated successfully');</script>";
-            header("Location: To-Do.php"); 
-            exit();
-        } else {
-            echo "Error: " . $sqlUpdate . "<br>" . $conn->error;
-        }
-    }
-}
-
-// Process task deletion
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['tasks_id'])) {
-    $tasks_id = intval($_POST['tasks_id']);
-
-    if(!empty($tasks_id)) {
-    $sqlDelete = "DELETE FROM tasks WHERE tasks_id=?";
-    $stmt = $conn->prepare($sqlDelete);
-    $stmt->bind_param("i", $tasks_id);
-
-    if ($stmt->execute()) {
-        echo "<script>alert('Task deleted successfully');</script>";
-        header("Location: To-Do.php"); 
-        exit();
-    } else {
-        echo "Error: " . $sqlDelete . "<br>" . $conn->error;
-        }
-    }       
-}
 ?>
 
 <!DOCTYPE html>
@@ -142,9 +71,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['tasks_id'])) {
                     <h1 class="modal-title">Add to THE PLAN</h1>
                 </div>
                 <div class="modal-body">
-                    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                    <!-- <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post"> -->
+                        <form action="add-to-do.php" method="post">
                         <div class="input-group mb-3">
-                            <input type="hidden" id="tasks_id">
+                          
                             <span class="input-group-text">Task name</span>
                             <input type="text" name="task_name" id="task_name" class="form-control" placeholder="Type here">
                         </div>
@@ -173,9 +103,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['tasks_id'])) {
                     <h1 class="modal-title">Remove from THE Plan</h1>
                 </div>
                 <div class="modal-body">
-            <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+            <!-- <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post"> -->
+                <form action="Delete_to-do.php" method="post">
                     <div class="input-group mb-3">
-                        <input type="hidden" id="tasks_id" name="tasks_id">
+                        
                         <span class="input-group-text">Task name</span>
                         <input type="text" name="task_name" id="task_name" class="form-control" placeholder="Type here">
                     </div>
@@ -194,7 +125,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['tasks_id'])) {
                     <h1 class="modal-title">Edit THE Plan</h1>
                 </div>
                 <div class="modal-body">
-                    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+                    <!-- <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post" -->
+                     <form action="Edit_to-do.php" method="post">
                         <div class="input-group mb-3">
                             <input type="hidden" id="tasks_id" name="tasks_id">
                             <span class="input-group-text">Task name</span>
