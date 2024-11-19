@@ -3,7 +3,24 @@ session_start();
 include("database.php"); // Ensure this points to your database connection file
 
 // Fetch tasks from the database
-$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks";
+$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks WHERE 1=1";
+$filters = [];
+
+if (isset($_POST['work']) && $_POST['work'] == '1') {
+    $filters[] = "category = 'Work'";
+}
+
+if (isset($_POST['school']) && $_POST['school'] == '1') {
+    $filters[] = "category = 'School'";
+}
+
+if (isset($_POST['personal']) && $_POST['personal'] == '1') {
+    $filters[] = "category = 'Personal'";
+}
+
+if (!empty($filters)) {
+    $sqlTasks .= " AND (" . implode(' OR ', $filters) . ")";
+}
 $resultTasks = $conn->query($sqlTasks);
 ?>
 
@@ -31,7 +48,27 @@ $resultTasks = $conn->query($sqlTasks);
             <a href="dynamic-full-calendar.html" class="nav-button" role="button">Calendar</a>
             <button class="nav-button" data-bs-toggle="offcanvas" data-bs-target="#pullout">To-do list</button>
             <button class="nav-button" onclick="location.href='Mess.php'">Inbox</button>
-            <button class="nav-button">Filters</button>
+           <button class = "nav-button" data-bs-toggle="dropdown"  data-bs-target="#filterlist" aria-haspopup="true" aria-expanded="false">Filters</button>
+    <div class="dropdown-menu dropdown-menu-right" id=filterlist>
+    <form method="POST" action="To-Do.php">
+    <div class="form-check form-switch">
+  <input class="form-check-input" type="checkbox" id="Work" value="1" name="work" <?php if(isset($_POST['work'])) echo 'checked'; ?>>
+  <label class="form-check-label" for="flexSwitchCheckDefault">Work</label>
+
+</div><!--radio button end-->
+<div class="form-check form-switch">
+  <input class="form-check-input" type="checkbox" id="School" value="1" name="school" <?php if(isset($_POST['school'])) echo 'checked'; ?>>
+  <label class="form-check-label" for="flexSwitchCheckDefault">School</label>
+
+</div><!--radio button end-->
+<div class="form-check form-switch">
+  <input class="form-check-input" type="checkbox" id="Personal" value="1" name="personal" <?php if(isset($_POST['personal'])) echo 'checked'; ?> >
+  <label class="form-check-label" for="flexSwitchCheckDefault">Personal</label>
+
+</div><!--radio button end-->
+<button type="submit" id="Applybutton" class="btn btn-primary" >Apply</button>
+ </form><!--form end-->
+  </div><!--dropdown menu end-->
         </div>
     </div>
 
@@ -83,9 +120,16 @@ $resultTasks = $conn->query($sqlTasks);
                             <input type="text" name="category" id="category" class="form-control" placeholder="Type here">
                         </div>
                         <div class="input-group mb-3">
-                            <span class="input-group-text">Additional notes</span>
-                            <input type="text" name="notes" id="notes" class="form-control" placeholder="Type here">
-                        </div>
+                           <div class="input-group-prepend">
+                            <span class="input-group-text" id="basic-addon1">Category</span>
+                          </div>
+                          <select class="form-select" id = "category" name="category" required>
+                            <option value=""selected>Select a category</option>
+                            <option value="Work">Work</option>
+                            <option value="Personal">Personal</option>
+                            <option value="School">School</option>
+                            </select>
+                            </div><!--end of category div-->
                         <div class="input-group mb-3">
                             <span class="input-group-text">Due date</span>
                             <input type="datetime-local" name="due_date" id="due_date" class="form-control onlydatepicker" placeholder="Due date">
