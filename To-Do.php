@@ -3,7 +3,7 @@ session_start();
 include("database.php"); // Ensure this points to your database connection file
 
 // Fetch tasks from the database
-$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks WHERE 1=1";
+$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks";
 $filters = [];
 
 if (isset($_POST['work']) && $_POST['work'] == '1') {
@@ -18,8 +18,10 @@ if (isset($_POST['personal']) && $_POST['personal'] == '1') {
     $filters[] = "category = 'Personal'";
 }
 
-if (!empty($filters)) {
-    $sqlTasks .= " AND (" . implode(' OR ', $filters) . ")";
+if(empty($filters)) {
+    $sqlTasks .= " WHERE 1=0";
+} else {
+    $sqlTasks .= " WHERE (" . implode(' OR ', $filters) . ")";
 }
 $resultTasks = $conn->query($sqlTasks);
 ?>
@@ -45,7 +47,7 @@ $resultTasks = $conn->query($sqlTasks);
 
 <body>
 
-    <div class="main">
+<div class="main">
         <div class="navbar">
             <img src="./The Plan Logo.png" alt="The Plan Logo" class="logo">
             <h1>The Plan</h1>
@@ -53,33 +55,86 @@ $resultTasks = $conn->query($sqlTasks);
             <a href="logout.php" class="btn btn-outline-secondary ms-3">Logout</a>
         </div>
         <div class="sidebar">
-        <a href="dynamic-full-calendar.html" class="nav-button" role="button">Calendar</a>
+            <button class="nav-button" onclick="location.href='dynamic-full-calendar.html'">Calendar</button>
             <button class="nav-button" data-bs-toggle="offcanvas" data-bs-target="#pullout">To-do list</button>
             <button class="nav-button" onclick="location.href='Mess.html'">Inbox</button>
-            <button class = "nav-button" data-bs-toggle="dropdown"  data-bs-target="#placeholder" aria-haspopup="true" aria-expanded="false">Filters</button>
-    <div class="dropdown-menu dropdown-menu-right" id=placeholder>
-    <form action="filters.php" method="post" onkeydown="return event.key != 'Enter';">
+           <button class = "nav-button" data-bs-toggle="dropdown"  data-bs-target="#filterlist" aria-haspopup="true" aria-expanded="false">Filters</button>
+    <div class="dropdown-menu dropdown-menu-right" id=filterlist>
+    <form method="POST" action="To-Do.php">
     <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="work" value="1" name="work" checked>
+  <input class="form-check-input" type="checkbox" id="Work" value="1" name="work" <?php if(isset($_POST['work'])) echo 'checked'; ?>>
   <label class="form-check-label" for="flexSwitchCheckDefault">Work</label>
 
 </div><!--radio button end-->
 <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="school" value="1" name="school" checked>
+  <input class="form-check-input" type="checkbox" id="School" value="1" name="school" <?php if(isset($_POST['school'])) echo 'checked'; ?>>
   <label class="form-check-label" for="flexSwitchCheckDefault">School</label>
 
 </div><!--radio button end-->
 <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="personal" value="1" name="personal" checked>
+  <input class="form-check-input" type="checkbox" id="Personal" value="1" name="personal" <?php if(isset($_POST['personal'])) echo 'checked'; ?> >
   <label class="form-check-label" for="flexSwitchCheckDefault">Personal</label>
 
 </div><!--radio button end-->
-<button type="submit" class="btn btn-primary">Done</button>
-</form> <!--form end-->
+<button type="submit" id="Applybutton" class="btn btn-primary" >Apply</button>
+ </form><!--form end-->
   </div><!--dropdown menu end-->
-  </div>
+        </div><!--calendar start-->
+        <div class = "container">
+        <div class = "row">
+            <div class="col-lg-12">
+                
+                <div id="calendar"></div>
+            </div>
         </div>
-    <!-- </div> -->
+    </div>
+    <!-- Start popup dialog box -->
+    <div class="modal fade" id="event_entry_modal" tabindex="-1" role="dialog" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-md" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalLabel">Add New Event</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                        
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="img-container">
+                        <div class="row">
+                            <div class="col-sm-12">  
+                                <div class="form-group">
+                                <input type="hidden" id="event_id">
+                                <label for="event_name">Event name</label>
+                                <input type="text" name="event_name" id="event_name" class="form-control" placeholder="Enter your event name">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">  
+                                <div class="form-group">
+                                <label for="event_start_date">Event start</label>
+                                <input type="date" name="event_start_date" id="event_start_date" class="form-control onlydatepicker" placeholder="Event start date">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">  
+                                <div class="form-group">
+                                <label for="event_end_date">Event end</label>
+                                <input type="date" name="event_end_date" id="event_end_date" class="form-control" placeholder="Event end date">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="deleteBtn" onclick="delete_event()" style="display:none;">Delete Event</button>
+                    <button type="button" class="btn btn-primary" id="saveBtn" onclick="save_event()">Save Event</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End popup dialog box -->
+        
+    </div><!--calendar code-->
 
     <div class="offcanvas offcanvas-start" tabindex="-1" id="pullout" aria-labelledby="sidebar-label">
         <div class="offcanvas-header">
