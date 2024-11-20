@@ -36,7 +36,7 @@ body {
     display:flex;
     justify-content:center;
     margin-top: 2rem;
-    margin-bottom: 1rem;
+    margin-bottom: 12rem;
     padding: 2rem;
 }
 
@@ -61,6 +61,7 @@ body {
     color: var(--text-dark);
     text-align: center;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
 }
 
 /* Focuses on how to font looks for <h1> in the First Container*/
