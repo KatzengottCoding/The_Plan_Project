@@ -3,7 +3,7 @@ session_start();
 include("database.php"); // Ensure this points to your database connection file
 
 // Fetch tasks from the database
-$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks WHERE 1=1";
+$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks";
 $filters = [];
 
 if (isset($_POST['work']) && $_POST['work'] == '1') {
@@ -17,10 +17,13 @@ if (isset($_POST['school']) && $_POST['school'] == '1') {
 if (isset($_POST['personal']) && $_POST['personal'] == '1') {
     $filters[] = "category = 'Personal'";
 }
-
-if (!empty($filters)) {
-    $sqlTasks .= " AND (" . implode(' OR ', $filters) . ")";
+if(empty($filters)) {
+    $sqlTasks .= " WHERE 1=0";
+} else {
+    $sqlTasks .= " WHERE (" . implode(' OR ', $filters) . ")";
 }
+
+
 $resultTasks = $conn->query($sqlTasks);
 ?>
 
