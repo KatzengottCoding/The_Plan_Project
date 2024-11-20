@@ -89,12 +89,18 @@ $resultTasks = $conn->query($sqlTasks);
             <?php if ($resultTasks && $resultTasks->num_rows > 0): ?>
                 <?php while($task = $resultTasks->fetch_assoc()): ?>
                     <div class="task-item">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" id="task_<?php echo $task['task_name']; ?>">
-                        <label class="form-check-label" for="task_<?php echo $task['task_name']; ?>">
-                            <?php echo htmlspecialchars($task['task_name']); ?>
-                        </label>
-                </div>
+            <div class="bullet-point" style="display: flex; align-items: center;">
+                    <!-- Add a styled bullet point -->
+                    <span style="display: inline-block; width: 8px; height: 8px; background-color: black; border-radius: 50%; margin-right: 10px;"></span>
+                <label for="task_<?php echo $task['task_name']; ?>">
+                    <?php echo htmlspecialchars($task['task_name']); ?>
+                </label>
+            </div>
+                <!-- Add a delete button for each task -->
+                <form action="Delete_to-do.php" method="post">
+                <input type="hidden" name="task_name" id="task_name" value="<?php echo $task['task_name']; ?>">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                    </form>
                  
                     </div>
                     <br>
@@ -105,7 +111,7 @@ $resultTasks = $conn->query($sqlTasks);
         </div>
         <div class="offcanvas-footer">
             <a href="#" data-bs-toggle="modal" data-bs-target="#addModal" data-bs-dismiss="offcanvas">Add to THE PLAN...</a><br>
-            <a href="#" data-bs-toggle="modal" data-bs-target="#deleteModal" data-bs-dismiss="offcanvas">Remove from THE Plan...</a><br>
+            
             <a href="#" data-bs-toggle="modal" data-bs-target="#editModal" data-bs-dismiss="offcanvas">Edit THE Plan...</a>
         </div>
     </div>
@@ -124,10 +130,7 @@ $resultTasks = $conn->query($sqlTasks);
                             <span class="input-group-text">Task name</span>
                             <input type="text" name="task_name" id="task_name" class="form-control" placeholder="Type here">
                         </div>
-                        <div class="input-group mb-3">
-                            <span class="input-group-text">Category</span>
-                            <input type="text" name="category" id="category" class="form-control" placeholder="Type here">
-                        </div>
+                        
                         <div class="input-group mb-3">
                            <div class="input-group-prepend">
                             <span class="input-group-text" id="basic-addon1">Category</span>
@@ -149,26 +152,7 @@ $resultTasks = $conn->query($sqlTasks);
             </div>
         </div>
     </div>
-    <div class="modal" id="deleteModal">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title">Remove from THE Plan</h1>
-                </div>
-                <div class="modal-body">
-            <!-- <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post"> -->
-                <form action="Delete_to-do.php" method="post">
-                    <div class="input-group mb-3">
-                        
-                        <span class="input-group-text">Task name</span>
-                        <input type="text" name="task_name" id="task_name" class="form-control" placeholder="Type here">
-                    </div>
-            <button type="submit" class="btn btn-danger">Delete</button>
-         </form>
-        </div>
-            </div>
-        </div>
-    </div>
+
 
     <!-- Edit Modal -->
     <div class="modal" id="editModal">
@@ -196,10 +180,10 @@ $resultTasks = $conn->query($sqlTasks);
                             <option value="School">School</option>
                             </select>
                             </div><!--end of category div-->
-                        <div class="input-group mb-3">
+                        <!-- <div class="input-group mb-3">
                             <span class="input-group-text">Additional notes</span>
                             <input type="text" name="notes" id="notes" class="form-control" placeholder="Type here">
-                        </div>
+                        </div> -->
                         <div class="input-group mb-3">
                             <span class="input-group-text">Due date</span>
                             <input type="datetime-local" name="due_date" id="due_date" class="form-control onlydatepicker" placeholder="Due date">
@@ -214,14 +198,7 @@ $resultTasks = $conn->query($sqlTasks);
 <!-- Javascript from HTML-->
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
    <script>
-       const deleteModal = document.getElementById('deleteModal');
-    deleteModal.addEventListener('show.bs.modal', function(event) {
-        const button = event.relatedTarget;
-        const taskId = button.getAttribute('data-task-id');
-        document.getElementById('tasks_id').value = taskId;
-        
-    });
-
+    
         const editModal = document.getElementById('editModal');
         editModal.addEventListener('show.bs.modal', function(event) {
             const button = event.relatedTarget;
