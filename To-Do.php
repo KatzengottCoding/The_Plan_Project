@@ -32,6 +32,14 @@ $resultTasks = $conn->query($sqlTasks);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Homepage - The Plan</title>
     <link rel="stylesheet" href="Home.css">
+    <!-- CSS for full calender -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.css" rel="stylesheet" />
+    <!-- JS for jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <!-- JS for full calender -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.20.1/moment.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/3.9.0/fullcalendar.min.js"></script>
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
@@ -45,32 +53,33 @@ $resultTasks = $conn->query($sqlTasks);
             <a href="logout.php" class="btn btn-outline-secondary ms-3">Logout</a>
         </div>
         <div class="sidebar">
-            <a href="dynamic-full-calendar.html" class="nav-button" role="button">Calendar</a>
+        <a href="dynamic-full-calendar.html" class="nav-button" role="button">Calendar</a>
             <button class="nav-button" data-bs-toggle="offcanvas" data-bs-target="#pullout">To-do list</button>
-            <button class="nav-button" onclick="location.href='Mess.php'">Inbox</button>
-           <button class = "nav-button" data-bs-toggle="dropdown"  data-bs-target="#filterlist" aria-haspopup="true" aria-expanded="false">Filters</button>
-    <div class="dropdown-menu dropdown-menu-right" id=filterlist>
-    <form method="POST" action="To-Do.php">
+            <button class="nav-button" onclick="location.href='Mess.html'">Inbox</button>
+            <button class = "nav-button" data-bs-toggle="dropdown"  data-bs-target="#placeholder" aria-haspopup="true" aria-expanded="false">Filters</button>
+    <div class="dropdown-menu dropdown-menu-right" id=placeholder>
+    <form action="filters.php" method="post" onkeydown="return event.key != 'Enter';">
     <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="Work" value="1" name="work" <?php if(isset($_POST['work'])) echo 'checked'; ?>>
+  <input class="form-check-input" type="checkbox" id="work" value="1" name="work" checked>
   <label class="form-check-label" for="flexSwitchCheckDefault">Work</label>
 
 </div><!--radio button end-->
 <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="School" value="1" name="school" <?php if(isset($_POST['school'])) echo 'checked'; ?>>
+  <input class="form-check-input" type="checkbox" id="school" value="1" name="school" checked>
   <label class="form-check-label" for="flexSwitchCheckDefault">School</label>
 
 </div><!--radio button end-->
 <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="Personal" value="1" name="personal" <?php if(isset($_POST['personal'])) echo 'checked'; ?> >
+  <input class="form-check-input" type="checkbox" id="personal" value="1" name="personal" checked>
   <label class="form-check-label" for="flexSwitchCheckDefault">Personal</label>
 
 </div><!--radio button end-->
-<button type="submit" id="Applybutton" class="btn btn-primary" >Apply</button>
- </form><!--form end-->
+<button type="submit" class="btn btn-primary">Done</button>
+</form> <!--form end-->
   </div><!--dropdown menu end-->
+  </div>
         </div>
-    </div>
+    <!-- </div> -->
 
     <div class="offcanvas offcanvas-start" tabindex="-1" id="pullout" aria-labelledby="sidebar-label">
         <div class="offcanvas-header">
@@ -202,7 +211,7 @@ $resultTasks = $conn->query($sqlTasks);
         </div>
     </div>
 
-
+<!-- Javascript from HTML-->
    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
    <script>
        const deleteModal = document.getElementById('deleteModal');
@@ -230,8 +239,141 @@ $resultTasks = $conn->query($sqlTasks);
         });
     </script>
 </body>
-</html>
 
+</html>
+<script>
+    $(document).ready(function() {
+        display_events();
+    }); //end document.ready block
+    
+    function display_events() {
+        var events = new Array();
+    $.ajax({
+        url: 'display_event.php',  
+        dataType: 'json',
+        success: function (response) {
+             
+        var result=response.data;
+        $.each(result, function (i, item) {
+            events.push({
+                event_id: result[i].event_id,
+                title: result[i].title,
+                start: result[i].start,
+                end: result[i].end,
+                id: result[i].id,
+                color: result[i].color,
+                //url: result[i].url
+            }); 	
+        })
+        var calendar = $('#calendar').fullCalendar({
+            defaultView: 'month',
+             timeZone: 'local',
+            editable: true,
+            selectable: true,
+            selectHelper: true,
+            select: function(start, end) {
+                $('#event_id').val('');
+                $('#event_name').val('');
+                $('#event_start_date').val(moment(start).format('YYYY-MM-DD'));
+                $('#event_end_date').val(moment(end).format('YYYY-MM-DD'));
+                
+                $('#modalLabel').text('Add New Event');
+                $('#saveBtn').text('Save Event');
+                $('#deleteBtn').hide();
+                
+                $('#event_entry_modal').modal('show');
+            },
+            events: events,
+            eventRender: function(event, element, view) { 
+                element.bind('click', function() {
+                        openEditModal(event);
+                    });
+            }
+            }); //end fullCalendar block	
+          },//end success block
+          error: function (xhr, status) {
+          alert(response.msg);
+          }
+        });//end ajax block	
+    }
+    
+    function save_event() {
+    var event_id = $("#event_id").val();
+    var event_name = $("#event_name").val();
+    var event_start_date = $("#event_start_date").val();
+    var event_end_date = $("#event_end_date").val();
+    
+    if (event_name == "" || event_start_date == "" || event_end_date == "") {
+        alert("Please enter all required details.");
+        return false;
+    }
+    
+    $.ajax({
+        url: event_id ? "update_event.php" : "save_event.php",
+        type: "POST",
+        dataType: 'json',
+        data: { 
+            event_id: event_id,
+            event_name: event_name, 
+            event_start_date: event_start_date, 
+            event_end_date: event_end_date 
+        },
+        success: function(response) {
+            $('#event_entry_modal').modal('hide');
+            if (response.status == true) {
+                alert(response.msg);
+                location.reload();
+            } else {
+                alert(response.msg);
+            }
+        },
+        error: function(xhr, status) {
+            console.log('AJAX error = ' + xhr.statusText);
+            alert("An error occurred. Please try again.");
+        }
+    });
+    return false;
+}
+
+function openEditModal(event) {
+    $('#event_id').val(event.event_id);
+    $('#event_name').val(event.title);
+    $('#event_start_date').val(moment(event.start).format('YYYY-MM-DD'));
+    $('#event_end_date').val(moment(event.end).format('YYYY-MM-DD'));
+    
+    $('#modalLabel').text('Edit Event');
+    $('#saveBtn').text('Update Event');
+    $('#deleteBtn').show();
+    
+    $('#event_entry_modal').modal('show');
+}
+function delete_event() {
+    var event_id = $("#event_id").val();
+    
+    if (confirm("Are you sure you want to delete this event?")) {
+        $.ajax({
+            url: "delete_event.php",
+            type: "POST",
+            dataType: 'json',
+            data: { event_id: event_id },
+            success: function(response) {
+                $('#event_entry_modal').modal('hide');
+                if (response.status == true) {
+                    alert(response.msg);
+                    location.reload();
+                } else {
+                    alert(response.msg);
+                }
+            },
+            error: function(xhr, status) {
+                console.log('AJAX error = ' + xhr.statusText);
+                alert("An error occurred while deleting the event. Please try again.");
+            }
+        });
+    }
+}
+
+    </script>
 <?php
 $conn->close(); // Close the database connection
 ?>
