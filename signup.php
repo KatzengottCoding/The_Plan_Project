@@ -48,10 +48,6 @@
 
             <div class="or-divider">or</div>
 
-            <button class="google-signup" aria-label="Sign up with Google">
-                <img src="./Google logo.png" alt="Google logo" class="google-logo">
-                <span>Signup with Google</span>
-            </button>
 
             <div class="switch-page">
                 <p>Already have an account? <a href="Login.php">Login here</a></p>

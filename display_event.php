@@ -4,7 +4,7 @@ include("database.php");
 session_start();
 $user_id = $_SESSION['id'];
 
-$display_query = "SELECT event_id, event_name AS title, event_start_date AS start, event_end_date AS end, event_type, event_note, id FROM calendar_event_master";            
+$display_query = "SELECT event_id, event_name AS title, event_start_date AS start, event_end_date AS end, event_type, event_note FROM calendar_event_master WHERE id = $user_id";            
 $results = mysqli_query($conn,$display_query);   
 $count = mysqli_num_rows($results);  
 

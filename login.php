@@ -3,69 +3,72 @@
     include ("database.php");
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang ="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login - Plan Ahead</title>
-    <link rel="stylesheet" href="login.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <meta charset = "UTF-8">
+    <meta name = "viewport" conent = "width-device-width, initial-scale= 1.0" />
+    <title>Login</title>
+    <link rel = "stylesheet" href="login.css">
 </head>
 
 <body>
-<form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+    <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="post">
+    <header>
+        <div class = "logo-container">
+            <img src ="./The Plan Logo.png" alt ="The Plan Logo" class="logo">
+        </div> 
+    </header>
 
-    <div class="logo-container">
-        <img src="./The Plan Logo.png" alt="The Plan Logo" class="logo">
+<section class = "container">
+    <div class = "content-container">
+        <h1 class = "section-heading">Plan ahead, Stay ahead. Make use of The Plan.</h1>
+        <p class = "section-paragraph">Every step forward is a step towards knowledge. Embrace the Journey.</p>
     </div>
 
-<section class="container">
-    <div class="content-container">
-        <h1 class="section-heading">Plan ahead, Stay ahead. Make use of The Plan.</h1>
-        <p class="section-paragraph">Every step forward is a step towards knowledge. Embrace the Journey.</p>
-    </div>
-
-    <div class="form-selection">
-        <div class="form-wrapper">
+    <div class = "form-selection">
+        <div class = "form-wrapper">
             <h2>Welcome!</h2>
-            <p>Enter your credentials to sign into your account.</p>
+            <p>Enter your credientials to sign into your account.</p>
 
-            <div class="input-container">
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" autocomplete="email" placeholder="Enter your email" required>
+            <div class = "input-container">
+                <div class = "form-group">
+                    <lable for = "email">Email</lable>
+                    <input type = "email" id = "email" name = "email" autocomplete="email" placeholder="Enter your email" required>
                 </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+                <div class = "form-group">
+                    <label for = "password">Password</label>
+                    <input type = "password" id = "password" name = "password" autocomplete="current-password" placeholder="Enter your password" required>
                 </div>    
             </div>
 
-            <div class="remember-forget">
-                <div class="remember-me">
-                    <input type="checkbox" id="remember-me">
-                    <label for="remember-me">Remember me</label>
-                </div>
-                <a href="#">Forgot password?</a>
+            <div class = "remember-forget">
+                <a href = "#" id= "forgotPasswordLink">Forgot password?</a>
             </div>
 
-            <button class="login-btn" aria-label="Login">Login</button>
+            <button class = "login-btn" aria-label="Login">Login</button>
 
-            <div class="or-divider">or</div>
 
-            <button class="google-signin" aria-label="Sign in with Google">
-                <img src="./Google logo.png" alt="Google logo" class="google-logo">
-                <span>Sign in with Google</span>
-            </button>
-
-            <div class="switch-page">
-                <p>Don't have an account? <a href="Signup.php">Sign up here.</a></p>
+            <div class ="switch-page">
+                <p>Don't have an account? <a href="signup.php">Sign up here.</a></p>
             </div>
         </div>
     </div>
 </section>
 </form>
+
+<div class="modal" id="forgotPassModal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Forgot Password?</h2>
+        <p>Enter your email to reset your password:</p>
+        <input type="email" id="resetemail" required name="email" placeholder="Enter your email">
+        <button onclick="sendResetLink()">Send Reset Link</button>
+    </div>
+</div>
+
+<script src = "Forgot.js"></script>
+
 </body>
 </html>
 
@@ -95,7 +98,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 $_SESSION['user'] = $row['user'];
                 $_SESSION['name'] = $row['name'];
                 $_SESSION['id'] = $row['id'];
-                header("Location: home.php");
+                header("Location: To-Do2.php");
                 exit();
             }
             else{

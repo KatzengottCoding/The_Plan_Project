@@ -18,8 +18,8 @@ if ($event_id > 0 && !empty($event_name) && !empty($event_start_date) && !empty(
                 event_start_date = '$event_start_date', 
                 event_end_date = '$event_end_date',
                 event_type = '$event_type',
-                event_note = '$event_note',
-            WHERE event_id = $event_id";
+                event_note = '$event_note'
+            WHERE event_id = '$event_id'";
     
     if ($conn->query($sql) === TRUE) {
         $response['status'] = true;
