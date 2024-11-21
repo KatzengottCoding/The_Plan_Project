@@ -19,3 +19,4 @@ JavaScript and Type Script Nightly
 PHP by Devsense 
 PHP Debug
 
+To start launch XAMPP and create a database called "businessdb". In businessdb go to the SQL tab and copy and paste the contents from "TABLES FOR THE PLAN.txt" then click "Go". The database has been created.
