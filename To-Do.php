@@ -92,17 +92,17 @@ $resultTasks = $stmt->get_result();
     <div class="dropdown-menu dropdown-menu-right" id=filterlist>
     <form action="To-Do.php" method="post">
     <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="Work" value="1" name="work" <?php if(isset($_POST['work'])) echo 'checked'; ?>>
+  <input class="form-check-input" type="checkbox" id="Work" value="1" name="work" <?php echo isset($_SESSION['filters']['work']) && $_SESSION['filters']['work'] == '1' ? 'checked' : ''; ?>>
   <label class="form-check-label" for="flexSwitchCheckDefault">Work</label>
 
 </div><!--radio button end-->
 <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="School" value="1" name="school" <?php if(isset($_POST['school'])) echo 'checked'; ?>>
+  <input class="form-check-input" type="checkbox" id="School" value="1" name="school" <?php echo isset($_SESSION['filters']['school']) && $_SESSION['filters']['school'] == '1' ? 'checked' : ''; ?>>
   <label class="form-check-label" for="flexSwitchCheckDefault">School</label>
 
 </div><!--radio button end-->
 <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="Personal" value="1" name="personal" <?php if(isset($_POST['personal'])) echo 'checked'; ?> >
+  <input class="form-check-input" type="checkbox" id="Personal" value="1" name="personal" <?php echo isset($_SESSION['filters']['personal']) && $_SESSION['filters']['personal'] == '1' ? 'checked' : ''; ?>>
   <label class="form-check-label" for="flexSwitchCheckDefault">Personal</label>
 
 </div><!--radio button end-->
