@@ -1,26 +1,33 @@
 <?php
 session_start();
 include("database.php"); // Ensure this points to your database connection file
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $_SESSION['filters'] = [
+        'work' => isset($_POST['work']) && $_POST['work'] == '1' ? '1' : '0',
+        'school' => isset($_POST['school']) && $_POST['school'] == '1' ? '1' : '0',
+        'personal' => isset($_POST['personal']) && $_POST['personal'] == '1' ? '1' : '0',
+    ];
+}
 
 // Fetch tasks from the database
 $sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks";
 $filters = [];
 
-if (isset($_POST['work']) && $_POST['work'] == '1') {
-    $filters[] = "category = 'Work'";
-}
-
-if (isset($_POST['school']) && $_POST['school'] == '1') {
-    $filters[] = "category = 'School'";
-}
-
-if (isset($_POST['personal']) && $_POST['personal'] == '1') {
-    $filters[] = "category = 'Personal'";
-}
-if(empty($filters)) {
-    $sqlTasks .= " WHERE 1=0";
-} else {
-    $sqlTasks .= " WHERE (" . implode(' OR ', $filters) . ")";
+if (isset($_SESSION['filters'])) {
+    if ($_SESSION['filters']['work'] == '1') {
+        $filters[] = "category = 'Work'";
+    }
+    if ($_SESSION['filters']['school'] == '1') {
+        $filters[] = "category = 'School'";
+    }
+    if ($_SESSION['filters']['personal'] == '1') {
+        $filters[] = "category = 'Personal'";
+    }
+    if (!empty($filters)) {
+        $sqlTasks .= " WHERE 1=1 AND (" . implode(' OR ', $filters) . ")";
+    } else {
+        $sqlTasks .= " WHERE 1=0";
+    }
 }
 
 
@@ -64,17 +71,17 @@ $resultTasks = $conn->query($sqlTasks);
     <div class="dropdown-menu dropdown-menu-right" id=filterlist>
     <form method="POST" action="To-Do2.php">
     <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="Work" value="1" name="work" <?php if(isset($_POST['work'])) echo 'checked'; ?>>
+  <input class="form-check-input" type="checkbox" id="Work" value="1" name="work" <?php echo isset($_SESSION['filters']['work']) && $_SESSION['filters']['work'] == '1' ? 'checked' : ''; ?>>
   <label class="form-check-label" for="flexSwitchCheckDefault">Work</label>
 
 </div><!--radio button end-->
 <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="School" value="1" name="school" <?php if(isset($_POST['school'])) echo 'checked'; ?>>
+  <input class="form-check-input" type="checkbox" id="School" value="1" name="school" <?php echo isset($_SESSION['filters']['school']) && $_SESSION['filters']['school'] == '1' ? 'checked' : ''; ?>>
   <label class="form-check-label" for="flexSwitchCheckDefault">School</label>
 
 </div><!--radio button end-->
 <div class="form-check form-switch">
-  <input class="form-check-input" type="checkbox" id="Personal" value="1" name="personal" <?php if(isset($_POST['personal'])) echo 'checked'; ?> >
+  <input class="form-check-input" type="checkbox" id="Personal" value="1" name="personal" <?php echo isset($_SESSION['filters']['personal']) && $_SESSION['filters']['personal'] == '1' ? 'checked' : ''; ?>>
   <label class="form-check-label" for="flexSwitchCheckDefault">Personal</label>
 
 </div><!--radio button end-->
