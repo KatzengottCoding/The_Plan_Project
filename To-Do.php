@@ -1,9 +1,10 @@
 <?php
 session_start();
+$user_id = $_SESSION['id'];
 include("database.php"); // Ensure this points to your database connection file
 
 // Fetch tasks from the database
-$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks";
+$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks WHERE id = $user_id";
 $filters = [];
 
 if (isset($_POST['work']) && $_POST['work'] == '1') {
@@ -55,12 +56,12 @@ $resultTasks = $conn->query($sqlTasks);
             <a href="logout.php" class="btn btn-outline-secondary ms-3">Logout</a>
         </div>
         <div class="sidebar">
-            <button class="nav-button" onclick="location.href='dynamic-full-calendar.html'">Calendar</button>
+            <!-- <button class="nav-button" onclick="location.href='dynamic-full-calendar.html'">Calendar</button> -->
             <button class="nav-button" data-bs-toggle="offcanvas" data-bs-target="#pullout">To-do list</button>
             <button class="nav-button" onclick="location.href='Mess.html'">Inbox</button>
-           <button class = "nav-button" data-bs-toggle="dropdown"  data-bs-target="#filterlist" aria-haspopup="true" aria-expanded="false">Filters</button>
+           <button class = "nav-button" data-bs-toggle="dropdown"  data-bs-target="#filterlist" aria-haspopup="true" aria-expanded="false">Tags</button>
     <div class="dropdown-menu dropdown-menu-right" id=filterlist>
-    <form method="POST" action="To-Do.php">
+    <form action="To-Do.php" method="post">
     <div class="form-check form-switch">
   <input class="form-check-input" type="checkbox" id="Work" value="1" name="work" <?php if(isset($_POST['work'])) echo 'checked'; ?>>
   <label class="form-check-label" for="flexSwitchCheckDefault">Work</label>
@@ -199,7 +200,7 @@ $resultTasks = $conn->query($sqlTasks);
                             </div><!--end of category div-->
                         <div class="input-group mb-3">
                             <span class="input-group-text">Due date</span>
-                            <input type="datetime-local" name="due_date" id="due_date" class="form-control onlydatepicker" placeholder="Due date">
+                            <input type="datetime-local" name="due_date" id="due_date" class="form-control onlydatepicker" placeholder="Due date" required>
                         </div>
                         <button type="submit" class="btn btn-primary">Submit</button>
                     </form>
@@ -241,7 +242,7 @@ $resultTasks = $conn->query($sqlTasks);
                         </div> -->
                         <div class="input-group mb-3">
                             <span class="input-group-text">Due date</span>
-                            <input type="datetime-local" name="due_date" id="due_date" class="form-control onlydatepicker" placeholder="Due date">
+                            <input type="datetime-local" name="due_date" id="due_date" class="form-control onlydatepicker" placeholder="Due date" requireds>
                         </div>
                         <button type="submit" class="btn btn-primary">Save Changes</button>
                     </form>
