@@ -98,7 +98,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
                 $_SESSION['user'] = $row['user'];
                 $_SESSION['name'] = $row['name'];
                 $_SESSION['id'] = $row['id'];
-                header("Location: To-Do2.php");
+                header("Location: To-Do.php");
                 exit();
             }
             else{
