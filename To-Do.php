@@ -2,29 +2,58 @@
 session_start();
 $user_id = $_SESSION['id'];
 include("database.php"); // Ensure this points to your database connection file
+//Sets filters to checked by default
+if (!isset($_SESSION['filters'])) {
+    $_SESSION['filters'] = [
+        'work' => '1',
+        'school' => '1',
+        'personal' => '1',
+    ];
+}
+
+// Update filter status
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $_SESSION['filters'] = [
+        'work' => isset($_POST['work']) && $_POST['work'] == '1' ? '1' : '0',
+        'school' => isset($_POST['school']) && $_POST['school'] == '1' ? '1' : '0',
+        'personal' => isset($_POST['personal']) && $_POST['personal'] == '1' ? '1' : '0',
+    ];
+}
 
 // Fetch tasks from the database
-$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks WHERE id = $user_id";
+$sqlTasks = "SELECT tasks_id, task_name, category, notes, due_date FROM tasks WHERE id = ?";
 $filters = [];
+$params = [$user_id];  // Binds user ID as the first parameter
 
-if (isset($_POST['work']) && $_POST['work'] == '1') {
-    $filters[] = "category = 'Work'";
+// Checks filters and then applies them
+if (isset($_SESSION['filters']['work']) && $_SESSION['filters']['work'] == '1') {
+    $filters[] = "category = ?";
+    $params[] = 'Work';  
 }
 
-if (isset($_POST['school']) && $_POST['school'] == '1') {
-    $filters[] = "category = 'School'";
+if (isset($_SESSION['filters']['school']) && $_SESSION['filters']['school'] == '1') {
+    $filters[] = "category = ?";
+    $params[] = 'School';  
 }
 
-if (isset($_POST['personal']) && $_POST['personal'] == '1') {
-    $filters[] = "category = 'Personal'";
+if (isset($_SESSION['filters']['personal']) && $_SESSION['filters']['personal'] == '1') {
+    $filters[] = "category = ?";
+    $params[] = 'Personal';  
 }
 
-if(empty($filters)) {
-    $sqlTasks .= " AND 1=0";
+
+if (empty($filters)) {
+    $sqlTasks .= " AND 1=0"; 
 } else {
+    
     $sqlTasks .= " AND (" . implode(' OR ', $filters) . ")";
 }
-$resultTasks = $conn->query($sqlTasks);
+
+
+$stmt = $conn->prepare($sqlTasks);
+$stmt->bind_param(str_repeat('s', count($params)), ...$params); 
+$stmt->execute();
+$resultTasks = $stmt->get_result();
 ?>
 
 <!DOCTYPE html>
