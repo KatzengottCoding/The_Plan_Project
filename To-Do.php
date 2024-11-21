@@ -20,9 +20,9 @@ if (isset($_POST['personal']) && $_POST['personal'] == '1') {
 }
 
 if(empty($filters)) {
-    $sqlTasks .= " WHERE 1=0";
+    $sqlTasks .= " AND 1=0";
 } else {
-    $sqlTasks .= " WHERE (" . implode(' OR ', $filters) . ")";
+    $sqlTasks .= " AND (" . implode(' OR ', $filters) . ")";
 }
 $resultTasks = $conn->query($sqlTasks);
 ?>
@@ -56,7 +56,7 @@ $resultTasks = $conn->query($sqlTasks);
             <a href="logout.php" class="btn btn-outline-secondary ms-3">Logout</a>
         </div>
         <div class="sidebar">
-            <!-- <button class="nav-button" onclick="location.href='dynamic-full-calendar.html'">Calendar</button> -->
+            <button class="nav-button" onclick="location.href='dynamic-full-calendar.html'">Calendar</button>
             <button class="nav-button" data-bs-toggle="offcanvas" data-bs-target="#pullout">To-do list</button>
             <button class="nav-button" onclick="location.href='Mess.html'">Inbox</button>
            <button class = "nav-button" data-bs-toggle="dropdown"  data-bs-target="#filterlist" aria-haspopup="true" aria-expanded="false">Tags</button>
@@ -295,37 +295,29 @@ $resultTasks = $conn->query($sqlTasks);
                 end: result[i].end,
                 id: result[i].id,
                 color: result[i].color,
-                //url: result[i].url
+                allDay: false
             }); 	
         })
         var calendar = $('#calendar').fullCalendar({
-            defaultView: 'month',
-             timeZone: 'local',
-            editable: true,
-            selectable: true,
-            selectHelper: true,
-            select: function(start, end) {
-                $('#event_id').val('');
-                $('#event_name').val('');
-                $('#event_start_date').val(moment(start).format('YYYY-MM-DD'));
-                $('#event_end_date').val(moment(end).format('YYYY-MM-DD'));
-                
-                $('#modalLabel').text('Add New Event');
-                $('#saveBtn').text('Save Event');
-                $('#deleteBtn').hide();
-                
-                $('#event_entry_modal').modal('show');
+            header: {
+                    left: 'prev, next, today',
+                    center: 'title',
+                    right: 'month, agendaWeek'
             },
+            defaultView: 'month',
+            timeZone: 'local',
+            editable: false,
+            selectable: false,
             events: events,
             eventRender: function(event, element, view) { 
                 element.bind('click', function() {
-                        openEditModal(event);
+                    alert("Open the calendar from the navigation bar to view this event.");
                     });
             }
             }); //end fullCalendar block	
           },//end success block
           error: function (xhr, status) {
-          alert(response.msg);
+            alert("An error occurred while loading events.");
           }
         });//end ajax block	
     }
