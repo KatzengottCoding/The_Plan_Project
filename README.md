@@ -23,4 +23,5 @@
 - Launch XAMPP and create a database called "businessdb". In businessdb go to the SQL tab and copy and paste the contents from "TABLES FOR THE PLAN.txt" then click "Go". The database has been created.
 - In VS CODE select "open folder", navigate to xampp, then htdocs, right click to create a new folder called "website" in htdocs.
 - Download all the files from the main branch and move them into the "website" folder you just created.
+- IMPORTANT: Make sure that the files you move over are strictly in the "website" folder and not in another folder within "website"
 - With XAMPP Apache and MySQL running, open a browser and navigate to localhost/website/signup.php. From there create an account, login and get to planning.
