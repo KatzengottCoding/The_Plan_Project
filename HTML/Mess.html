@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inbox</title>
     <link rel="stylesheet" href="Mess.css">
+    <script defer src = "Mess.js"></script>
 </head>
 <body>
     <header class="header">
@@ -24,6 +25,8 @@
         <div class="message-detail">
             <p id="full-message">Select a message to view its content.</p>
         </div>
+
+        <ul id="message-list"></ul>
 
         <div class = "reply-message">
             <button id = "reply-button">Reply</button>
@@ -54,21 +57,27 @@
         }
 
         function closeModal() {
-            modal.style.display = "none";
-        }
+    const modal = document.getElementById("compose-modal");
+    modal.style.display = "none";
+}
+
 
         function sendMessage() {
-            const recipient = document.getElementById("recipient-input").value;
-            const message = document.getElementById("modal-message-input").value;
-            
-            // Placeholder logic for sending the message
-            console.log(`Message to ${recipient}: ${message}`);
-            
-            // Clear the modal inputs and close the modal
-            document.getElementById("recipient-input").value = '';
-            document.getElementById("modal-message-input").value = '';
-            closeModal();
-        }
+    const recipient = document.getElementById("recipient-input").value;
+    const message = document.getElementById("modal-message-input").value;
+
+    if (recipient && message) {
+        // Format the message to include recipient and content
+        const formattedMessage = `To: ${recipient}, Message: ${message}`;
+        socket.send(formattedMessage);
+
+        // Clear the inputs and close the modal
+        document.getElementById("recipient-input").value = '';
+        document.getElementById("modal-message-input").value = '';
+        closeModal();
+    }
+}
+
 
         // Close the modal when clicking outside of it
         window.onclick = function(event) {

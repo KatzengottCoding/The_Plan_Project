@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "name": "server",
+  "version": "1.0.0",
+  "description": "- XAMPP (enable Apache, SQL)   - Be sure to not have any other SQL software enabled becasue it will cause issues with the XAMPP SQL) - Socket.io (WebSocket for the messaging feature, will not work without it) - Node.js - JavaScript - VS CODE",
+  "main": "Server.js",
+  "scripts": {
+    "start": "node ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
