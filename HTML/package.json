@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "ws": "^8.18.0"
+    "ws": "^8.20.1"
   },
   "name": "server",
   "version": "1.0.0",
